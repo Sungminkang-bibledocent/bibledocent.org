@@ -1,4 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://bibledocent.org/</loc><lastmod>2026-11-28</lastmod><changefreq>weekly</changefreq><priority>1.0</priority></url>
+  <url><loc>https://bibledocent.org/writings/</loc><lastmod>2026-11-28</lastmod><changefreq>monthly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://bibledocent.org/writings/nisan.html</loc><lastmod>2021-03-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/iyyar.html</loc><lastmod>2023-05-05</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/sivan.html</loc><lastmod>2023-06-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/tammuz.html</loc><lastmod>2020-07-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/av.html</loc><lastmod>2020-07-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/elul.html</loc><lastmod>2020-08-21</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/tishrei.html</loc><lastmod>2023-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/cheshvan.html</loc><lastmod>2020-10-18</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/kislev.html</loc><lastmod>2020-11-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/tevet.html</loc><lastmod>2024-01-09</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/shevat.html</loc><lastmod>2023-03-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/adar.html</loc><lastmod>2021-02-14</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/year-5784.html</loc><lastmod>2023-09-13</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/year-5783.html</loc><lastmod>2022-10-06</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/year-5782.html</loc><lastmod>2021-09-17</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/rosh-hashanah.html</loc><lastmod>2020-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/shabbat.html</loc><lastmod>2026-01-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/seoul.html</loc><lastmod>2026-01-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/busan.html</loc><lastmod>2026-01-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/yeongdo.html</loc><lastmod>2026-01-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/ki-tisa.html</loc><lastmod>2020-07-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/lamentations.html</loc><lastmod>2020-09-15</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/church-3.html</loc><lastmod>2023-03-24</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/lords-day.html</loc><lastmod>2020-07-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/number-8.html</loc><lastmod>2020-07-11</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/syngman-rhee.html</loc><lastmod>2023-03-02</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/william-buckley.html</loc><lastmod>2023-03-04</lastmod><priority>0.6</priority></url>
+  <url><loc>https://bibledocent.org/writings/socialism.html</loc><lastmod>2023-03-07</lastmod><priority>0.6</priority></url>
 </urlset>
