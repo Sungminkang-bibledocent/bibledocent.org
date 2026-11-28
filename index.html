@@ -1,0 +1,313 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>바이블도슨트 선교회</title>
+<meta name="description" content="성경을 처음부터 끝까지 열어 보이는 강해 사역. 유튜브 바이블도슨트, 광화문 더채플 주일 오후 2시 예배, 한국의 다니엘들 기도운동. 후원과 기부금영수증 신청 안내.">
+<meta property="og:title" content="바이블도슨트 선교회 · Bible Docent">
+<meta property="og:description" content="토라포션과 성경 66권 강해, 광화문 더채플 주일 오후 2시 예배">
+<meta property="og:url" content="https://bibledocent.org/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Frank+Ruhl+Libre:wght@400&family=Jost:wght@300;400&family=Noto+Sans+KR:wght@300;400;500;700&family=Noto+Serif+KR:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 조용하고 단정한 해설자. 말씀이 주인공, 사람은 안내자.
+   IDEA: 박물관 도슨트의 안내 카드 — 벽(한지색) 위의 작품 캡션과 번호표.
+   PICTURE: 거대한 히브리어 표제 מְפֹרָשׁ 와 그 아래 '처음 오셨다면' 안내 동선.
+   COLOUR/TYPE: 먹(#111) · 한지(#EEE9DF) · 낙관 주홍(#B8432F). Noto Serif KR 제목, Noto Sans KR 본문, Frank Ruhl 히브리어.
+   LAYOUT: 좌측 캡션 라벨 + 우측 본문의 전시 캡션 그리드, 모바일에선 한 줄로. */
+:root{color-scheme:light dark;
+  --bg:light-dark(#FBFAF7,#121210);--wall:light-dark(#EEE9DF,#1C1B18);--card:light-dark(#FFFFFF,#191816);
+  --ink:light-dark(#111111,#F1EEE8);--muted:light-dark(#655F56,#A19B91);--line:light-dark(#DAD4C8,#34322D);
+  --seal:light-dark(#B8432F,#E06A55);--sealbg:light-dark(#F6E5DF,#3A201B);
+  --sans:'Noto Sans KR',system-ui,-apple-system,'Apple SD Gothic Neo',sans-serif;
+  --serif:'Noto Serif KR','Apple SD Gothic Neo',serif;--heb:'Frank Ruhl Libre',serif;--latin:'Jost',Arial,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:300 16px/1.8 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:anywhere}
+a{color:inherit}
+.shell{max-width:1160px;margin:0 auto;padding:0 max(5vw,16px)}
+h1,h2,h3{font-family:var(--serif);font-weight:600;text-wrap:balance;margin:0}
+h2{font-size:clamp(26px,3.4vw,38px);line-height:1.3;margin-bottom:14px}
+h3{font-size:18px;line-height:1.45}
+p{margin:0 0 14px;max-width:42em;text-wrap:pretty}
+.muted{color:var(--muted)}
+:focus-visible{outline:2px solid var(--seal);outline-offset:3px}
+
+/* 상단 */
+.top{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 90%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top .shell{display:flex;align-items:center;justify-content:space-between;gap:16px;height:64px}
+.brand{text-decoration:none;display:flex;align-items:baseline;gap:10px}
+.brand b{font-weight:500;font-size:16px}.brand span{font:300 10px var(--latin);letter-spacing:.24em;color:var(--muted)}
+.nav{display:flex;gap:22px;font-size:14px}.nav a{text-decoration:none;color:var(--muted)}.nav a:hover{color:var(--ink)}
+.nav .cta{color:var(--bg);background:var(--ink);padding:7px 14px}
+@media(max-width:820px){.nav a:not(.cta){display:none}}
+
+/* 히어로 */
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px);border-bottom:1px solid var(--line)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:end}
+.heb{font-family:var(--heb);direction:rtl;font-size:clamp(84px,16vw,200px);line-height:.95;margin:0}
+.roman{font:400 12px var(--latin);letter-spacing:.34em;color:var(--muted);margin:16px 0 22px}
+.hero h1{font-size:clamp(30px,4.2vw,50px);line-height:1.22;margin-bottom:18px}
+.verse{font-family:var(--serif);font-size:17px;line-height:1.95;border-left:2px solid var(--seal);padding-left:16px;margin:0 0 26px}
+.verse small{display:block;font:13px var(--sans);color:var(--muted);margin-top:4px}
+.btns{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 20px;text-decoration:none;font-size:15px;font-weight:400;border:1px solid var(--ink);background:none;color:var(--ink);cursor:pointer;font-family:inherit}
+.btn.dark{background:var(--ink);color:var(--bg)}.btn.red{background:var(--seal);border-color:var(--seal);color:#fff}
+.btn:hover{transform:translateY(-1px)}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--ink);margin-top:30px}
+.facts div{padding:14px 10px 0 0}.facts b{display:block;font:400 clamp(24px,3vw,32px)/1.1 var(--latin)}.facts span{font-size:13px;color:var(--muted)}
+@media(max-width:860px){.hero .grid{grid-template-columns:1fr}}
+
+/* 섹션 */
+section{padding:clamp(52px,7vw,92px) 0;border-bottom:1px solid var(--line)}
+.wall{background:var(--wall)}
+.cap{display:grid;grid-template-columns:170px minmax(0,1fr);gap:0 44px}
+.label{font-size:12.5px;line-height:1.85;color:var(--muted);border-top:1px solid var(--ink);padding-top:10px;align-self:start}
+.label b{display:block;color:var(--ink);font-weight:500;font-size:13px}
+@media(max-width:860px){.cap{grid-template-columns:1fr;gap:18px}}
+
+/* 처음 오셨다면 */
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:26px}
+.vid{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);text-decoration:none}
+.thumb{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#2a2723,#57493a);overflow:hidden}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.thumb .no{position:absolute;left:12px;top:10px;font:400 13px var(--latin);color:#fff;background:var(--seal);padding:2px 8px}
+.vid .t{padding:14px 16px 16px}.vid h3{font-size:16.5px;margin-bottom:6px}.vid p{font-size:14px;color:var(--muted);margin:0}
+@media(max-width:860px){.steps{grid-template-columns:1fr}}
+
+/* 시리즈 */
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 18px}
+.tab{min-height:40px;padding:0 16px;border:1px solid var(--line);background:var(--card);font:inherit;font-size:14px;color:var(--ink);cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.series{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.series a{background:var(--card);padding:16px 18px;text-decoration:none;display:flex;flex-direction:column;gap:2px;min-height:76px}
+.series a:hover{background:var(--wall)}.series b{font-weight:500;font-size:15.5px}.series span{font-size:12.5px;color:var(--muted)}
+
+/* 모임 */
+.meet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:24px}
+.meet div{background:var(--card);border:1px solid var(--line);padding:22px}
+.when{font:400 26px/1.1 var(--latin);margin:6px 0 10px}.meet p{font-size:14.5px;margin:0}
+@media(max-width:860px){.meet{grid-template-columns:1fr}}
+
+/* 후원 */
+.give{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px;margin-top:24px}
+.box{background:var(--card);border:1px solid var(--ink);padding:26px}
+.acct{font:400 clamp(22px,2.8vw,28px)/1.3 var(--latin);letter-spacing:.02em;margin:6px 0 4px;white-space:nowrap}
+.copied{font-size:13px;color:var(--seal);min-height:20px;margin-top:8px}
+ol.flow{counter-reset:s;list-style:none;padding:0;margin:14px 0 18px}
+ol.flow li{counter-increment:s;position:relative;padding:0 0 12px 38px;font-size:14.5px}
+ol.flow li::before{content:counter(s);position:absolute;left:0;top:1px;width:26px;height:26px;border-radius:50%;background:var(--sealbg);color:var(--seal);display:grid;place-items:center;font:500 13px var(--latin)}
+.note{font-size:13px;color:var(--muted);margin:12px 0 0}
+@media(max-width:860px){.give{grid-template-columns:1fr}}
+
+/* 세 개의 방 */
+.rooms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);margin-top:22px}
+.rooms article{background:var(--card);padding:24px}.rooms .r{font-size:12px;color:var(--seal);letter-spacing:.08em}.rooms p{font-size:14.5px;margin:8px 0 0}
+@media(max-width:860px){.rooms{grid-template-columns:1fr}}
+
+/* 재정 · FAQ */
+details{border-top:1px solid var(--line);padding:16px 0}details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;font-weight:500;font-size:16px;list-style:none;display:flex;justify-content:space-between;gap:16px}
+summary::after{content:'+';font:300 22px/1 var(--latin);color:var(--muted)}details[open] summary::after{content:'–'}
+details p,details li{font-size:14.5px;color:var(--muted)}details ul{margin:10px 0 0;padding-left:18px}
+
+footer{background:var(--wall);padding:52px 0 36px;font-size:13.5px;color:var(--muted)}
+footer .row{display:flex;flex-wrap:wrap;justify-content:space-between;gap:28px}
+footer b{color:var(--ink);font-weight:500}footer a{text-decoration:none}footer a:hover{color:var(--ink)}
+.social{display:flex;gap:16px;flex-wrap:wrap;margin-top:6px}
+@media(prefers-reduced-motion:no-preference){.rise{animation:rise .8s cubic-bezier(.2,.7,.3,1) both}@keyframes rise{from{opacity:0;transform:translateY(10px)}}}
+</style>
+</head>
+<body>
+<header class="top"><div class="shell">
+  <a class="brand" href="#top"><b>바이블도슨트</b><span>BIBLE DOCENT</span></a>
+  <nav class="nav" aria-label="주요 메뉴">
+    <a href="#start">처음 오셨나요</a><a href="#series">강의 시리즈</a><a href="#meet">예배·라이브</a><a href="#about">선교회</a><a href="#receipt">기부금영수증</a>
+    <a class="cta" href="#give">후원하기</a>
+  </nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="shell grid">
+  <div class="rise">
+    <div class="heb" lang="he">מְפֹרָשׁ</div>
+    <div class="roman">MEPORASH · 뜻을 해석하여</div>
+    <p class="verse">하나님의 율법책을 낭독하고 그 뜻을 해석하여 백성이 깨닫게 하니<small>느헤미야 8:8</small></p>
+  </div>
+  <div class="rise">
+    <h1>성경을 처음부터 끝까지, 알아듣게 열어 드립니다.</h1>
+    <p>바이블도슨트는 강성민 목사의 성경 강해 채널입니다. 토라포션부터 성경 66권까지, 말씀이 주인공이 되도록 해설합니다.</p>
+    <div class="btns">
+      <a class="btn red" href="https://www.youtube.com/@bibledocent_official?sub_confirmation=1" target="_blank" rel="noopener">유튜브 구독하기</a>
+      <a class="btn" href="#start">어디서부터 볼까요?</a>
+    </div>
+    <div class="facts">
+      <div><b>2.9만</b><span>구독자</span></div>
+      <div><b>840+</b><span>강의 영상</span></div>
+      <div><b>550만</b><span>누적 조회</span></div>
+    </div>
+  </div>
+</div></div>
+
+<section id="start"><div class="shell cap">
+  <div class="label"><b>처음 오셨나요</b>세 편이면<br>이 채널의 결이 보입니다</div>
+  <div>
+    <h2>처음이라면 이 순서로 보세요.</h2>
+    <p class="muted">구독자분들이 가장 많이 보고, 가장 많이 구독으로 이어진 강의입니다.</p>
+    <div class="steps" id="steps"></div>
+  </div>
+</div></section>
+
+<section id="series" class="wall"><div class="shell cap">
+  <div class="label"><b>강의 시리즈</b>책별로 처음부터<br>차례대로 듣기</div>
+  <div>
+    <h2>성경 책별 강해</h2>
+    <p class="muted">듣고 싶은 책을 고르면 1강부터 순서대로 재생됩니다.</p>
+    <div class="tabs" role="tablist" id="tabs"></div>
+    <div class="series" id="series-list" role="tabpanel"></div>
+  </div>
+</div></section>
+
+<section id="meet"><div class="shell cap">
+  <div class="label"><b>예배 · 라이브</b>화면 밖에서도<br>함께 모입니다</div>
+  <div>
+    <h2>함께 모이는 시간</h2>
+    <div class="meet">
+      <div><span class="muted">광화문 더채플 예배</span><div class="when">주일 2:00 PM</div><p>강해설교와 매주 성찬. 등록 절차 없이 누구나 오실 수 있습니다.</p></div>
+      <div><span class="muted">토라포션 강해</span><div class="when">매주 새 강의</div><p>유대력 연간 읽기 주기에 맞춘 이번 주 토라포션을 유튜브에 공개합니다.</p></div>
+      <div><span class="muted">바이블도슨트 라이브</span><div class="when">주중 밤 9:30</div><p>시대를 말씀으로 읽는 실시간 방송. 일정은 유튜브 커뮤니티에서 알려드립니다.</p></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="give" class="wall"><div class="shell cap">
+  <div class="label"><b>후원</b>모든 후원은<br>단체 명의 계좌로만<br>받습니다</div>
+  <div>
+    <h2>이 강의들이 계속되도록 함께해 주세요.</h2>
+    <p>후원금은 강해 콘텐츠 제작, 예배와 기도회 운영, 출판, 다음세대 교육에 쓰입니다. 매달 정기 후원은 사역을 계획할 수 있게 하는 가장 큰 힘입니다.</p>
+    <div class="give">
+      <div class="box">
+        <span class="muted">후원 계좌</span>
+        <div class="acct">009901-04-207463</div>
+        <div>국민은행 · 예금주 <b style="font-weight:500">바이블도슨트선교회</b></div>
+        <div class="btns" style="margin-top:16px"><button class="btn dark" id="copy" type="button">계좌번호 복사</button></div>
+        <div class="copied" id="copied" aria-live="polite"></div>
+      </div>
+      <div class="box" style="border-color:var(--line)">
+        <h3>정기 후원은 이렇게</h3>
+        <ol class="flow">
+          <li>쓰시는 은행 앱에서 위 계좌로 <b style="font-weight:500">자동이체</b>를 등록합니다.</li>
+          <li>입금자명은 <b style="font-weight:500">실명</b>으로 해 주세요. 영수증 발급에 필요합니다.</li>
+          <li>연말정산용 영수증이 필요하시면 아래에서 신청해 주세요.</li>
+        </ol>
+        <p class="note">해외에서 후원하시는 분은 info@bibledocent.org 로 문의해 주세요.</p>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="receipt"><div class="shell cap">
+  <div class="label"><b>기부금영수증</b>연말정산<br>소득공제용</div>
+  <div>
+    <h2>기부금영수증 신청</h2>
+    <p>바이블도슨트선교회에 보내 주신 후원금은 기부금영수증으로 연말정산 소득공제를 받으실 수 있습니다. 한 번 신청하시면 매년 같은 정보로 발급해 드립니다.</p>
+    <div class="give">
+      <div class="box">
+        <h3>신청 순서</h3>
+        <ol class="flow">
+          <li>아래 버튼으로 신청서를 엽니다. (약 2분)</li>
+          <li>성함, 주민등록번호, 주소, 연락처, 입금자명을 적고 개인정보 처리에 동의합니다.</li>
+          <li>매년 1월 중 이메일(PDF)로 영수증을 보내 드립니다.</li>
+        </ol>
+        <div class="btns"><a class="btn red" id="form-link" href="https://forms.gle/7DYVXTKeKCCgnk9i9" target="_blank" rel="noopener">기부금영수증 신청서 열기</a></div>
+      </div>
+      <div class="box" style="border-color:var(--line)">
+        <h3>알아 두실 점</h3>
+        <ul style="margin:10px 0 0;padding-left:18px;font-size:14.5px;color:var(--muted)">
+          <li>신청 마감: 매년 <b style="font-weight:500;color:var(--ink)">1월 10일</b> (전년도 후원분)</li>
+          <li>주민등록번호는 소득세법에 따라 영수증 발급에만 쓰이며, 신청서는 선교회 담당자만 열람합니다.</li>
+          <li>입금자명이 성함과 다르면 신청서에 꼭 적어 주세요.</li>
+          <li>영수증은 소속 교단 국제독립교회연합회(WAIC)를 통해 발급합니다.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div></section>
+
+<section id="about" class="wall"><div class="shell cap">
+  <div class="label"><b>선교회 소개</b>2026년 9월 설립<br>비영리 신앙 단체<br>국제독립교회연합회 소속</div>
+  <div>
+    <h2>해설자는 자기를 가리키지 않습니다.</h2>
+    <p>도슨트는 작품을 대신하지 않고, 관람객의 시선이 작품에 머물도록 안내합니다. 강해를 들은 사람이 강사보다 성경을 더 펴게 되기를 바랍니다. 대표는 강성민 목사이며, 운영위원회 5인이 의결과 감독을 맡습니다.</p>
+    <div class="rooms">
+      <article><div class="r">가르침</div><h3>바이블도슨트 성경연구소</h3><p>토라포션과 성경 강해 콘텐츠 연구·제작, 유튜브, 출판, 강연과 세미나.</p></article>
+      <article><div class="r">예배</div><h3>광화문 더채플</h3><p>주일 오후 2시 예배. 성경 전체를 차례로 여는 강해설교와 매주 성찬.</p></article>
+      <article><div class="r">기도</div><h3>한국의 다니엘들</h3><p>나라와 민족, 북한 동포의 자유와 남북 교회 회복을 위한 초교파 기도운동.</p></article>
+    </div>
+  </div>
+</div></section>
+
+<section id="faq"><div class="shell cap">
+  <div class="label"><b>자주 묻는 질문</b>재정 원칙 포함</div>
+  <div>
+    <h2>궁금하신 점</h2>
+    <details><summary>후원금은 어떻게 관리되나요?</summary>
+      <ul><li>모든 수입은 단체 명의 계좌로만 받고, 개인 계좌와 분리합니다.</li><li>연구소·채플·다니엘들 부문별로 나눠 기록하고, 목적을 지정한 후원금은 그 목적에만 씁니다.</li><li>모든 지출은 대표와 운영위원 1인 이상이 함께 승인하고, 100만원 이상은 운영위원회가 미리 의결합니다.</li><li>사례비는 고정액이며 후원이 늘어도 오르지 않습니다. 재정은 연 1회 공개하고 외부 회계 검토를 받습니다.</li></ul></details>
+    <details><summary>예배에 처음 가도 되나요?</summary><p>네. 주일 오후 2시 광화문 더채플은 등록 절차 없이 누구나 오실 수 있습니다. 위치는 info@bibledocent.org 로 문의해 주시면 안내해 드립니다.</p></details>
+    <details><summary>강의안(PDF)은 어디서 받나요?</summary><p>일부 강의는 영상 설명란에 강의안 링크가 있습니다. 말씀연구과정 강의안은 유튜브 채널 멤버십 회원께 제공합니다.</p></details>
+    <details><summary>교회나 단체 집회에 강사로 초청할 수 있나요?</summary><p>토라포션, 성경적 종말론, 다음세대 교육 주제로 찾아갑니다. info@bibledocent.org 로 일정과 내용을 보내 주세요.</p></details>
+    <details><summary>예전에 개인 계좌로 후원했는데 영수증을 받을 수 있나요?</summary><p>2026년 9월 선교회 설립 이후 단체 계좌로 들어온 후원금부터 기부금영수증을 발급합니다. 그 이전 후원은 이메일로 문의해 주세요.</p></details>
+  </div>
+</div></section>
+</main>
+
+<footer><div class="shell">
+  <div class="row">
+    <div><b>바이블도슨트선교회</b> · Bible Docent Mission<br>대표 강성민 목사 · 국제독립교회연합회(WAIC) 소속<br>서울특별시 종로구 새문안로3길 23</div>
+    <div>문의 <a href="mailto:info@bibledocent.org"><b>info@bibledocent.org</b></a>
+      <div class="social"><a href="https://www.youtube.com/@bibledocent_official" target="_blank" rel="noopener">YouTube</a><a href="https://www.instagram.com/samuel_s_kang/" target="_blank" rel="noopener">Instagram</a><a href="#give">후원하기</a></div></div>
+  </div>
+  <div style="margin-top:28px">© 2026 바이블도슨트선교회</div>
+</div></footer>
+
+<script>
+{
+const FORM_URL = 'https://forms.gle/7DYVXTKeKCCgnk9i9';   // 기부금영수증 구글 폼 주소
+const START = [
+  ['7LPvHFTLMiI','성경 읽기가 여러분의 뇌에 미치는 영향','왜 성경을 읽어야 하는지, 가장 많은 분이 구독을 시작한 강의'],
+  ['bcLrgUq5QBM','말씀을 소리내어 읽으면 나타나는 일들','오늘부터 바로 해볼 수 있는 성경 읽기 방법'],
+  ['ePOD_0utXa4','마지막 때 반드시 알아야 할 성경의 징조들','시대를 말씀으로 읽는 법, 마지막 때 특강 1강']
+];
+const SERIES = {
+  '토라포션': [['PLt6ue_gDdeWojvDmXhtOMFCJtx52Dq3jz','토라포션 54주 전체','창세기~신명기 매주 읽기'],['PLt6ue_gDdeWp0LNG7HGJq2zfT95uNvbaw','토라포션 책 해설','도서와 함께 보는 강의'],['PLt6ue_gDdeWpDDjMC0t-5krmm8PO1K2gM','창세기 강해','Genesis'],['PLt6ue_gDdeWphq7D43cY8-52xKasmi36k','레위기 강해','Leviticus'],['PLt6ue_gDdeWoXEGuxU-sjrKnk6q5o0SDi','민수기 강해','Numbers'],['PLFh79J9sK97M','신명기 강해','Deuteronomy']],
+  '역사서': [['PLHuqAuQ5KAPc','여호수아 강해','2026 진행 중'],['PLt6ue_gDdeWp6XplVqm5t53GMW_Q81I8_','사사기 강해','Judges'],['PLt6ue_gDdeWr1jTBB52ijF7TRjr9xhyYe','룻기 강해','Ruth'],['PLt6ue_gDdeWo_dhx84w08RDr6plhd6iBy','역대상·역대하 강해','Chronicles'],['PLt6ue_gDdeWoaynHOoFkKT_9ZS0e_XuBc','에스라 강해','Ezra'],['PLt6ue_gDdeWqIRKZ8HYF6uBSZ0xMl8Dus','느헤미야 강해','Nehemiah'],['PLt6ue_gDdeWp1R82xK616jWgW_D6YNsOl','에스더 강해','Esther']],
+  '시가서': [['PLt6ue_gDdeWoh0dwGcbiR2qDmumvFUCsU','욥기 강해','Job'],['PLt6ue_gDdeWpVQdfontixLBiOGNVnl1LZ','시편 강해','Psalms'],['PLt6ue_gDdeWrOl1oSiOvibNjc1hVnS4Y_','잠언 강해','Proverbs'],['PLt6ue_gDdeWrCzk4e3-q5o9WK8SpD8EPO','전도서 강해','Ecclesiastes'],['PLt6ue_gDdeWqn9Y_FOPhrJz8Hz0-2zjHS','아가서 강해','Song of Songs'],['PLt6ue_gDdeWqSNDdjIha8hYvDiNLMlMPW','예레미야애가 강해','Lamentations']],
+  '예언서·신약': [['PLt6ue_gDdeWr75mhTzS7gfxxe-gKGp9TQ','다니엘서 강해','Daniel'],['PLt6ue_gDdeWpY8-Fn7IlBnhAQ9Q4i7AW0','에스겔 성전 세미나','에스겔 40–48장'],['PLt6ue_gDdeWqETI576SE6OMLvJexwdVGr','요나서 강해','Jonah'],['PLt6ue_gDdeWoCSZxo4FYzE7q2peHe-fvZ','데살로니가전서 강해','1 Thessalonians'],['PLt6ue_gDdeWrFuboUEbdycSnw-bB-yRQA','요한서신 강해','요한일·이·삼서'],['PLt6ue_gDdeWpx6Px1ZvC29ed-tPz4mdpg','희년서 강해','Book of Jubilees']],
+  '절기·입문': [['PLt6ue_gDdeWrTG7BjDSnauyMF3gxHcoex','성경 입문 강의','처음 읽는 분께'],['PLt6ue_gDdeWpfY6UHzyeNMTa9f-p8hou5','성경 절기의 영적 의미','유월절·초막절·하누카'],['PLepMZQMSsVZY','히브리력 월의 영적 의미','월삭 메시지'],['PLPpFlXT8cSc8','히브리력 새해의 영적 의미','5780~5789'],['PLt6ue_gDdeWpuni6ytuY62j-mtXC-PO4M','성경책 추천·읽기 도구','추천 성경 BEST'],['PLt6ue_gDdeWrIv9qOoGFMFsCOI2MiSHgg','어린이 요한계시록','온 가족 성경공부'],['PLt6ue_gDdeWorAEE_PYnTBFgGZzattw_K','MJ워쉽 찬양 모음','광화문 더채플']]
+};
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+document.getElementById('steps').innerHTML = START.map(([id,t,d],i) =>
+  `<a class="vid" href="https://www.youtube.com/watch?v=${esc(id)}" target="_blank" rel="noopener">
+    <div class="thumb"><img loading="lazy" alt="" src="https://i.ytimg.com/vi/${esc(id)}/hqdefault.jpg" onerror="this.remove()"><span class="no">${i+1}</span></div>
+    <div class="t"><h3>${esc(t)}</h3><p>${esc(d)}</p></div></a>`).join('');
+const tabs = document.getElementById('tabs'), list = document.getElementById('series-list');
+const show = k => {
+  [...tabs.children].forEach(b => b.setAttribute('aria-selected', b.dataset.k === k));
+  list.innerHTML = SERIES[k].map(([id,t,s]) => `<a href="https://www.youtube.com/playlist?list=${esc(id)}" target="_blank" rel="noopener"><b>${esc(t)}</b><span>${esc(s)}</span></a>`).join('');
+};
+tabs.innerHTML = Object.keys(SERIES).map(k => `<button class="tab" role="tab" type="button" data-k="${esc(k)}">${esc(k)}</button>`).join('');
+tabs.addEventListener('click', e => { const b = e.target.closest('.tab'); if (b) show(b.dataset.k); });
+show('토라포션');
+document.getElementById('form-link').href = FORM_URL;
+document.getElementById('copy').addEventListener('click', async () => {
+  const msg = document.getElementById('copied');
+  try { await navigator.clipboard.writeText('009901-04-207463'); msg.textContent = '복사했습니다. 국민은행 009901-04-207463 (바이블도슨트선교회)'; }
+  catch { msg.textContent = '복사가 안 되면 직접 입력해 주세요: 국민은행 009901-04-207463'; }
+});
+}
+</script>
+</body>
+</html>
