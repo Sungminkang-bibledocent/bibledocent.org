@@ -102,6 +102,21 @@ section{padding:clamp(64px,9vw,128px) 0}
 .tenets span{font:300 13px var(--lat);letter-spacing:.14em;color:var(--goldlt)}
 .band.center p{font-size:clamp(17px,2vw,22px);line-height:2;max-width:28em;margin:18px auto 10px}
 
+
+/* 강의 띠: 모바일은 글(위) + 사진(아래) */
+@media(max-width:860px){
+  .band.lecture{height:auto;background:#1b1b1b;display:flex;flex-direction:column}
+  .band.lecture::after{display:none}
+  .band.lecture img{position:static;order:2;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 55%;opacity:1}
+  .band.lecture .in{order:1;height:auto;padding-top:40px;padding-bottom:28px}
+}
+/* 강의 띠: PC에서는 글(왼쪽) + 세로 사진(오른쪽) */
+@media(min-width:861px){
+  .band.lecture{height:auto;background:#1b1b1b;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px)}
+  .band.lecture::after{display:none}
+  .band.lecture img{position:static;grid-column:2;grid-row:1;width:100%;height:auto;aspect-ratio:5/6;object-fit:cover;object-position:50% 60%;opacity:1}
+  .band.lecture .in{grid-column:1;grid-row:1;max-width:none;margin:0;padding:clamp(40px,5vw,72px) clamp(32px,5vw,80px);justify-content:center}
+}
 /* 시리즈 */
 .tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:0;border-bottom:1px solid var(--line);margin-bottom:0}
 .tab{background:none;border:0;border-bottom:1px solid transparent;margin-bottom:-1px;padding:16px 20px;font:400 11.5px var(--lat);letter-spacing:.24em;text-transform:uppercase;color:var(--gray);cursor:pointer;min-height:48px}
@@ -230,7 +245,7 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
   <div class="three" id="steps"></div>
 </div></section>
 
-<div class="band"><img class="bw" src="img/study.jpg" alt="성경을 펴고 강의하는 강성민 목사" loading="lazy" style="object-position:50% 30%">
+<div class="band lecture"><img class="bw" src="img/study.jpg" alt="성경을 펴고 강의하는 강성민 목사" loading="lazy" style="object-position:50% 30%">
   <div class="wrap in"><div class="caps">The Lectures · 강의 시리즈</div><h2>모세오경의 처음부터, 성경 권별로 차례대로</h2></div>
 </div>
 
