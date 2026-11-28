@@ -46,12 +46,14 @@ p{margin:0 0 14px;max-width:40em}
 
 /* 헤더 */
 .top{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
-.top .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;height:68px}
-.mark{font:400 19px/1 var(--lat);letter-spacing:.42em;text-transform:uppercase;text-align:center;padding-left:.42em}
-.nav{display:flex;gap:26px}.nav a{font:400 11px var(--lat);letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}.nav a:hover{color:var(--black)}
-.nav.r{justify-content:flex-end}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;gap:32px;height:68px}
+.mark{font:400 19px/1 var(--lat);letter-spacing:.42em;text-transform:uppercase;white-space:nowrap}
+.nav{display:flex;align-items:center;gap:24px}.nav a{font:400 11px var(--lat);letter-spacing:.24em;text-transform:uppercase;color:var(--gray)}.nav a:hover{color:var(--black)}
+.nav a{white-space:nowrap}
+@media(max-width:1180px){.nav{gap:16px}.nav a{letter-spacing:.16em}}
+@media(max-width:1040px){.nav .opt{display:none}}
 .give-link{border:1px solid var(--ink);color:var(--ink)!important;padding:9px 16px}
-@media(max-width:900px){.nav.l{display:none}.top .wrap{grid-template-columns:1fr auto}.mark{text-align:left;font-size:16px;letter-spacing:.32em;padding:0}.nav.r a:not(.give-link){display:none}}
+@media(max-width:900px){.mark{font-size:16px;letter-spacing:.32em}.nav a:not(.give-link){display:none}}
 
 /* 히어로 */
 .hero{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(28px,5vw,80px);align-items:center;max-width:1240px;margin:0 auto;padding:clamp(40px,6vw,88px) max(5vw,16px);border-bottom:1px solid var(--line)}
@@ -150,7 +152,11 @@ section{padding:clamp(64px,9vw,128px) 0}
 .log{list-style:none;padding:0;margin:26px 0 0;border-top:1px solid rgba(217,188,138,.5)}
 .log li{display:grid;grid-template-columns:96px 1fr;gap:14px;padding:13px 0;border-bottom:1px solid rgba(255,255,255,.14);font-size:14.5px;color:#d3dae6}
 .log time{font:400 11px var(--lat);letter-spacing:.2em;color:var(--goldlt);padding-top:3px}
+.yt-btn{background:#B4342D;border-color:#B4342D;color:#fff}.yt-btn:hover{background:#8F2722;border-color:#8F2722;color:#fff}
+.yt-btn::before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-right:12px}
 .daniels .btn{background:transparent;color:#fff;border-color:var(--goldlt);margin-top:26px}.daniels .btn:hover{background:var(--goldlt);color:var(--navy)}
+.daniels .kakao-btn{background:#FEE500;border-color:#FEE500;color:#3C1E1E;font-weight:500}.daniels .kakao-btn:hover{background:#F2D600;border-color:#F2D600;color:#3C1E1E}
+.kakao-btn::before{content:"";width:16px;height:14px;margin-right:10px;background:#3C1E1E;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;clip-path:polygon(0 0,100% 0,100% 80%,40% 80%,20% 100%,25% 80%,0 80%)}
 @media(max-width:860px){.dn{grid-template-columns:1fr}}
 .solo{max-width:520px;margin:clamp(40px,6vw,72px) auto 0}.solo img{width:100%;aspect-ratio:1;object-fit:cover}
 
@@ -209,9 +215,8 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
 </head>
 <body>
 <header class="top"><div class="wrap">
-  <nav class="nav l" aria-label="주요 메뉴"><a href="#start">처음 오셨나요</a><a href="#series">강의</a><a href="#books">도서</a><a href="writings/">글</a><a href="#meet">더채플</a><a href="#daniels">다니엘들</a></nav>
   <a class="mark" href="#top">Bible Docent</a>
-  <nav class="nav r"><a href="#about">소개</a><a href="#receipt">영수증</a><a class="give-link" href="#give">후원하기</a></nav>
+  <nav class="nav" aria-label="주요 메뉴"><a class="opt" href="#start">처음 오셨나요</a><a href="#series">강의</a><a href="#books">도서</a><a href="writings/">글</a><a href="#meet">더채플</a><a href="#daniels">다니엘들</a><a class="opt" href="#about">소개</a><a class="opt" href="#receipt">영수증</a><a class="give-link" href="#give">후원하기</a></nav>
 </div></header>
 
 <main id="top">
@@ -225,7 +230,7 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
     <p class="fade d2">바이블도슨트는 강성민 목사의 성경 강해 유튜브 채널입니다. 토라포션부터 성경 66권까지, 말씀이 말씀되도록 풀어냅니다.</p>
     <p class="verse fade d2">강하고 담대하라 너는 내가 그들에게 맹세하여 그들에게 주리라 한 땅을 이 백성에게 차지하게 하리라.<small class="caps muted">Joshua 1:6 · 여호수아 1:6</small></p>
     <div class="btns fade d2">
-      <a class="btn solid" href="https://www.youtube.com/@bibledocent_official?sub_confirmation=1" target="_blank" rel="noopener">유튜브 구독하기</a>
+      <a class="btn yt-btn" href="https://www.youtube.com/@bibledocent_official?sub_confirmation=1" target="_blank" rel="noopener">유튜브 구독하기</a>
       <a class="btn" href="#start">어디서부터 볼까요</a>
     </div>
   </div>
@@ -336,7 +341,7 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
       <li><time>2026 Summer</time><span>북한동포희망챌린지 2026 · 각지에서 배너와 함께하는 참여형 캠페인</span></li>
       <li><time>2026.09.08</time><span>9·9를 기억하는 특별기도회 · 150명 참석</span></li>
     </ul>
-    <a class="btn" href="https://pf.kakao.com/_mxeNzxj" target="_blank" rel="noopener">카카오톡 채널에서 기도 동참하기</a>
+    <a class="btn kakao-btn" href="https://pf.kakao.com/_mxeNzxj" target="_blank" rel="noopener">카카오톡 채널에서 기도 동참하기</a>
   </div>
 </div></section>
 
