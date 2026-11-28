@@ -88,14 +88,18 @@ section{padding:clamp(64px,9vw,128px) 0}
 @media(max-width:860px){.three{grid-template-columns:1fr}}
 
 /* 전면 사진 밴드 */
-.band{position:relative;height:clamp(240px,40vh,400px);overflow:hidden;background:#222;color:#fff}
+.band{position:relative;min-height:clamp(240px,40vh,400px);overflow:hidden;background:#222;color:#fff}
 .band img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.85}
 .band::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 35%,rgba(0,0,0,.6))}
 .band.navy{background:var(--navy)}.band.navy::after{background:linear-gradient(180deg,rgba(20,35,61,.35),rgba(20,35,61,.75))}
 .band .in{z-index:1}
 .band .in{position:relative;height:100%;display:flex;flex-direction:column;justify-content:flex-end;padding-bottom:clamp(32px,5vw,64px)}
 .band h2{color:#fff;max-width:20em}
-.band.center .in{justify-content:center;align-items:center;text-align:center}
+.band.center .in{justify-content:center;align-items:center;text-align:center;padding-top:clamp(40px,6vw,64px)}
+.tenets{list-style:none;padding:0;margin:22px auto 0;max-width:640px;text-align:left}
+.tenets li{display:grid;grid-template-columns:48px 1fr;align-items:baseline;padding:14px 0;border-top:1px solid rgba(217,188,138,.45);font-size:clamp(17px,2vw,22px);font-weight:300;line-height:1.5}
+.tenets li:last-child{border-bottom:1px solid rgba(217,188,138,.45)}
+.tenets span{font:300 13px var(--lat);letter-spacing:.14em;color:var(--goldlt)}
 .band.center p{font-size:clamp(17px,2vw,22px);line-height:2;max-width:28em;margin:18px auto 10px}
 
 /* 시리즈 */
@@ -251,7 +255,12 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
 </div></section>
 
 <div class="band center navy"><img class="bw" src="img/earth.jpg" alt="" loading="lazy">
-  <div class="wrap in"><div class="caps">Meporash · Nehemiah 8:8</div><p>하나님의 율법책을 낭독하고 그 뜻을 해석하여 백성이 깨닫게 하니</p><div class="caps" style="opacity:.7">느헤미야 8:8</div></div>
+  <div class="wrap in"><div class="caps">Universal Church · 우주적 교회</div>
+    <ol class="tenets">
+      <li><span>01</span>마지막 때 풀어질 초대교회의 원형</li>
+      <li><span>02</span>우주적 교회 Universal Church</li>
+      <li><span>03</span>머리되신 주님과 몸된 교회들의 연합</li>
+    </ol></div>
 </div>
 
 <section id="give"><div class="wrap">
