@@ -131,6 +131,7 @@ section{padding:clamp(64px,9vw,128px) 0}
 
 /* 모임 (검정) */
 .black{background:#000;color:#fff}
+.visit{text-align:center;padding:44px 0 8px}.visit p{margin:0 auto 22px;color:#d6d6d6;font-size:15.5px}.visit b{color:#fff;font-weight:500}
 .black .muted,.black .caps.muted{color:#9a9a9a}
 .chapel{margin:0 auto 18px;text-align:center}.chapel .ko{font:300 13px var(--kr);letter-spacing:.6em;color:#cfcfcf;padding-left:.6em}.chapel .en{font:300 clamp(34px,5vw,56px)/1.2 var(--lat);letter-spacing:.42em;padding-left:.42em;margin-top:10px}.chapel .ln{width:64px;height:1px;background:#fff;margin:22px auto 0}
 .meet{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.18)}
@@ -155,7 +156,7 @@ section{padding:clamp(64px,9vw,128px) 0}
 .yt-btn{background:#B4342D;border-color:#B4342D;color:#fff}.yt-btn:hover{background:#8F2722;border-color:#8F2722;color:#fff}
 .yt-btn::before{content:"";width:0;height:0;border-left:9px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;margin-right:12px}
 .daniels .btn{background:transparent;color:#fff;border-color:var(--goldlt);margin-top:26px}.daniels .btn:hover{background:var(--goldlt);color:var(--navy)}
-.daniels .kakao-btn{background:#FEE500;border-color:#FEE500;color:#3C1E1E;font-weight:500}.daniels .kakao-btn:hover{background:#F2D600;border-color:#F2D600;color:#3C1E1E}
+.btn.kakao-btn{background:#FEE500;border-color:#FEE500;color:#3C1E1E;font-weight:500}.btn.kakao-btn:hover{background:#F2D600;border-color:#F2D600;color:#3C1E1E}
 .kakao-btn::before{content:"";width:16px;height:14px;margin-right:10px;background:#3C1E1E;border-radius:50% 50% 50% 50%/55% 55% 45% 45%;clip-path:polygon(0 0,100% 0,100% 80%,40% 80%,20% 100%,25% 80%,0 80%)}
 @media(max-width:860px){.dn{grid-template-columns:1fr}}
 .solo{max-width:520px;margin:clamp(40px,6vw,72px) auto 0}.solo img{width:100%;aspect-ratio:1;object-fit:cover}
@@ -327,6 +328,8 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
     <div><span class="caps muted">Thursday Bible Study</span><div class="when">매주(목) 저녁 7:30</div><p>목요 성경 강해. 유대력 토라포션의 선지서 및 신약 본문 해설.</p></div>
     <div><span class="caps muted">Live</span><div class="when">주중(수) 밤 9:00</div><p>바이블도슨트 라이브. 시대를 말씀으로 읽는 실시간 방송. 일정은 유튜브 커뮤니티에서 알려드립니다.</p></div>
   </div>
+  <div class="visit"><p>현장 참여를 원하시는 분들은 카카오톡 <b>“바이블도슨트”</b> 채널을 추가하여<br>장소와 시간 안내를 받으시기 바랍니다.</p>
+    <a class="btn kakao-btn" href="https://pf.kakao.com/_VGUqX/chat" target="_blank" rel="noopener">카카오톡으로 장소·시간 안내 받기</a></div>
   <div class="solo"><img class="bw" src="img/menorah.jpg" alt="하누카 메노라" loading="lazy"></div>
 </div></section>
 
@@ -416,7 +419,7 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
   <div class="head"><div class="caps muted">자주 묻는 질문 및 재정 원칙 · FAQ</div><h2>궁금하신 점</h2></div>
   <details><summary>후원금은 어떻게 관리되나요?</summary>
     <ul><li>모든 수입은 단체 명의 계좌와 개인 계좌를 분리합니다.</li><li>연구소·채플·다니엘들 부문별로 나눠 기록하고, 목적을 지정한 후원금은 그 목적에만 씁니다.</li><li>모든 지출은 대표와 운영위원 2인 이상이 함께 승인하고, 100만원 이상은 운영위원회가 미리 의결합니다.</li><li>재정은 연 1회 공개하고 외부 회계 검토를 받습니다.</li></ul></details>
-  <details><summary>채플 예배에 가도 되나요?</summary><p>네. 주일 오후 2시 광화문 더채플은 등록 절차 없이 누구나 오실 수 있습니다. 위치는 info@bibledocent.org 로 문의해 주시면 안내해 드립니다.</p></details>
+  <details><summary>채플 예배에 가도 되나요?</summary><p>네. 주일 오후 2시 광화문 더채플은 등록 절차 없이 누구나 오실 수 있습니다. 카카오톡 <a href="https://pf.kakao.com/_VGUqX/chat" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px"><b>“바이블도슨트”</b> 채널</a>을 추가하시면 장소와 시간을 안내해 드립니다.</p></details>
   <details><summary>강의안(PDF)은 어디서 받나요?</summary><p>일부 강의는 영상 설명란에 강의안 링크가 있습니다. 말씀연구과정 강의안은 유튜브 채널 멤버십 회원께 제공합니다.</p></details>
   <details><summary>교회나 단체 집회에 강사로 초청할 수 있나요?</summary><p>토라포션, 성경적 종말론, 다음세대 교육 주제로 찾아갑니다. info@bibledocent.org 로 일정과 내용을 보내 주세요.</p></details>
   <details><summary>예전에 개인 계좌로 후원했는데 영수증을 받을 수 있나요?</summary><p>2026년 9월 선교회 설립 이후 단체 계좌로 들어온 후원금부터 기부금영수증을 발급합니다. 그 이전 후원은 이메일로 문의해 주세요.</p></details>
