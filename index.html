@@ -188,6 +188,23 @@ ol.steps li::before{content:'0' counter(s);color:var(--gold);font:300 13px var(-
 .notes{list-style:none;padding:0;margin:18px 0 0;font-size:14px;color:var(--gray)}
 .notes li{padding:9px 0;border-top:1px solid var(--line)}
 .notes b{color:var(--ink);font-weight:400}
+.rc{margin-top:28px;border:1px solid var(--line);background:var(--soft);padding:clamp(22px,4vw,48px);scroll-margin-top:80px}
+.rc-head h3{font-size:clamp(20px,2.4vw,26px);margin:8px 0 6px}.rc-head p{margin:0 0 22px;font-size:14.5px}.rc-head b{color:var(--ink);font-weight:500}
+.rc-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px 20px}.rc-grid .wide{grid-column:1/-1}
+.rc label{display:block;font-size:13.5px;color:var(--ink)}.rc label em{font-style:normal;color:var(--gray);font-size:12.5px;margin-left:4px}
+.rc input:not([type=radio]):not([type=checkbox]){display:block;width:100%;margin-top:6px;font:300 16px/1.6 var(--kr);color:var(--ink);background:#fff;border:1px solid var(--line);padding:11px 13px;border-radius:0}
+.rc input:focus{outline:1px solid var(--gold);border-color:var(--gold)}.rc input.bad{border-color:#b3261e;outline-color:#b3261e}
+.rc fieldset{border:0;margin:0;padding:0}.rc legend{font-size:13.5px;margin-bottom:6px}
+.rc label.opt{display:flex;gap:10px;align-items:flex-start;padding:6px 0;font-size:14.5px;cursor:pointer}.rc label.opt input{margin-top:6px;accent-color:var(--ink)}
+.rc-consent{border-top:1px solid var(--line);padding-top:14px}.rc-consent p{font-size:13px;color:var(--gray);margin:0 0 8px;line-height:1.8}
+.rc-err{color:#b3261e;font-size:14px;margin:14px 0 0;min-height:1em;white-space:pre-line}
+.rc-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:18px}
+.rc-sum{display:grid;grid-template-columns:150px 1fr;margin:0;background:#fff;border:1px solid var(--line)}
+.rc-sum dt,.rc-sum dd{margin:0;padding:13px 16px;border-top:1px solid var(--line);font-size:15px}.rc-sum dt{color:var(--gray);font-size:13.5px}
+.rc-sum dt:first-of-type,.rc-sum dt:first-of-type+dd{border-top:0}.rc-sum dd{word-break:break-all}.rc-sum dd.big{font:400 19px/1.5 var(--lat);letter-spacing:.06em}
+.rc-warn{list-style:none;padding:0;margin:14px 0 0}.rc-warn li{background:#fff7e6;border-left:3px solid var(--gold);padding:10px 14px;font-size:14px;margin-top:8px}
+.rc-ok{margin-top:16px;font-weight:400}.rc-alt{font-size:13px;margin:22px 0 0}.rc-alt a,#rc-done a{text-decoration:underline}
+@media(max-width:640px){.rc-grid{grid-template-columns:1fr}.rc-sum{grid-template-columns:1fr}.rc-sum dd{border-top:0;padding-top:0}.rc-sum dt{padding-bottom:4px}}
 @media(max-width:860px){.pair{grid-template-columns:1fr}.pair>div+div{border-left:0;border-top:1px solid var(--black)}}
 
 /* 소개 */
@@ -403,11 +420,11 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
       <h2 style="font-size:clamp(24px,2.8vw,32px)">기부금영수증 신청</h2>
       <p>바이블도슨트선교회에 보내 주신 후원금은 기부금영수증으로 연말정산 소득공제를 받으실 수 있습니다. 한 번 신청하시면 매년 같은 정보로 발급해 드립니다.</p>
       <ol class="steps">
-        <li>아래 버튼으로 신청서를 엽니다. (약 2분)</li>
-        <li>성함, 주민등록번호, 주소, 연락처, 입금자명을 적고 개인정보 처리에 동의합니다.</li>
+        <li>아래 신청서에 성함, 주민등록번호, 주소, 연락처, 이메일을 적습니다. (약 2분)</li>
+        <li>제출 전에 입력하신 내용을 한 화면에서 다시 확인합니다.</li>
         <li>매년 1월 중 이메일(PDF)로 영수증을 보내 드립니다.</li>
       </ol>
-      <a class="btn solid" id="form-link" href="https://forms.gle/7DYVXTKeKCCgnk9i9" target="_blank" rel="noopener">신청서 열기</a>
+      <a class="btn solid" href="#rc">신청서 작성하기</a>
     </div>
     <div style="border-color:var(--line)">
       <div class="caps muted">Notice</div>
@@ -418,6 +435,47 @@ footer b{color:var(--ink);font-weight:400}footer a:hover{color:var(--ink)}
         <li>영수증은 소속 교단 국제독립교회연합회(WAIC)를 통해 발급합니다.</li>
       </ul>
     </div>
+  </div>
+
+  <div class="rc" id="rc">
+    <form id="rc-form" novalidate autocomplete="on">
+      <div class="rc-head"><span class="caps gold">Step 1 · 입력</span><h3>기부금영수증 신청서</h3><p class="muted">영수증에 그대로 들어가는 정보입니다. 정확히 적어 주세요.</p></div>
+      <div class="rc-grid">
+        <label>성함 <em>영수증에 표시될 실명</em><input name="name" autocomplete="name" maxlength="20" required></label>
+        <label>주민등록번호 <em>13자리</em><input name="rrn" inputmode="numeric" autocomplete="off" maxlength="14" placeholder="800101-1234567" required></label>
+        <label class="wide">주소 <em>도로명 주소, 동·호수까지</em><input name="addr" autocomplete="street-address" maxlength="200" placeholder="서울특별시 종로구 새문안로3길 23, 101동 101호" required></label>
+        <label>휴대폰 번호<input name="phone" type="tel" inputmode="numeric" autocomplete="tel" maxlength="13" placeholder="010-1234-5678" required></label>
+        <label>영수증 받을 이메일<input name="email" type="email" autocomplete="email" maxlength="100" placeholder="name@example.com" required></label>
+        <label>입금자명 <em>성함과 다르게 입금하셨다면</em><input name="payer" maxlength="30"></label>
+        <fieldset class="wide"><legend>후원 형태</legend>
+          <label class="opt"><input type="radio" name="kind" value="채플 헌금" required> 채플 헌금</label>
+          <label class="opt"><input type="radio" name="kind" value="강성민 목사님 개인 후원"> 강성민 목사님 개인 후원</label>
+          <label class="opt"><input type="radio" name="kind" value="헌금+ 개인 후원 모두"> 헌금 + 개인 후원 모두</label>
+        </fieldset>
+        <div class="wide rc-consent">
+          <p>① 수집 항목: 성명, 주민등록번호, 주소, 휴대폰 번호, 이메일, 입금자명<br>② 이용 목적: 기부금영수증 발급 및 국세청 연말정산 간소화 자료 제출, 발급 관련 연락<br>③ 보유 기간: 영수증 발급 후 소득세법상 보관 기간</p>
+          <label class="opt"><input type="checkbox" name="agree" required> 위 개인정보 수집·이용 및 고유식별정보(주민등록번호) 처리에 동의합니다</label>
+        </div>
+      </div>
+      <p class="rc-err" id="rc-err" role="alert"></p>
+      <div class="rc-actions"><button class="btn solid" type="submit">입력 내용 확인하기</button></div>
+    </form>
+
+    <div id="rc-review" hidden>
+      <div class="rc-head"><span class="caps gold">Step 2 · 확인</span><h3>입력하신 내용을 확인해 주세요</h3><p class="muted">이 정보 그대로 영수증이 발급됩니다. 특히 <b>주민등록번호</b>와 <b>이메일</b>을 한 글자씩 확인해 주세요.</p></div>
+      <dl class="rc-sum" id="rc-sum"></dl>
+      <ul class="rc-warn" id="rc-warn"></ul>
+      <label class="opt rc-ok"><input type="checkbox" id="rc-ok"> 위 내용이 모두 정확함을 확인했습니다</label>
+      <p class="rc-err" id="rc-err2" role="alert"></p>
+      <div class="rc-actions"><button class="btn" type="button" id="rc-back">← 수정하기</button><button class="btn solid" type="button" id="rc-send" disabled>제출하기</button></div>
+    </div>
+
+    <div id="rc-done" hidden>
+      <div class="rc-head"><span class="caps gold">Step 3 · 완료</span><h3>신청이 접수되었습니다</h3></div>
+      <p id="rc-done-msg"></p>
+      <p class="muted">내용을 잘못 보내셨다면 <a href="mailto:info@bibledocent.org">info@bibledocent.org</a>로 알려 주세요. 다시 신청하셔도 마지막 신청서 기준으로 발급해 드립니다.</p>
+    </div>
+    <p class="rc-alt muted">신청서가 열리지 않으면 <a href="https://forms.gle/7DYVXTKeKCCgnk9i9" target="_blank" rel="noopener">구글 폼으로 신청하기</a></p>
   </div>
 </div></section>
 
@@ -536,6 +594,82 @@ form.addEventListener('submit', async e => {
     form.reset(); msg.textContent = '감사합니다. 확인 후 방명록에 게시됩니다.';
   } catch { msg.textContent = '전송이 안 됐습니다. 잠시 후 다시 시도해 주세요.'; }
   btn.disabled = false;
+});
+}
+{
+const RC_URL = 'https://docs.google.com/forms/d/e/1FAIpQLSdboqMaPhVz5QSXopRfpIDwKhuXf0od7_Gi0dDSgl-cgkrh1g/formResponse';
+const ENTRY = {name:'entry.1342519165', rrn:'entry.1752150415', addr:'entry.655395701', phone:'entry.421085263', email:'entry.484893388', payer:'entry.2077343019', kind:'entry.1209928477', agree:'entry.95098802'};
+const $ = id => document.getElementById(id);
+const f = $('rc-form'), rv = $('rc-review'), done = $('rc-done'), ok = $('rc-ok'), send = $('rc-send');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const digits = v => v.replace(/\D/g, '');
+f.rrn.addEventListener('input', () => { const d = digits(f.rrn.value).slice(0, 13); f.rrn.value = d.length > 6 ? d.slice(0,6) + '-' + d.slice(6) : d; });
+f.phone.addEventListener('input', () => { const d = digits(f.phone.value).slice(0, 11);
+  f.phone.value = d.length < 4 ? d : d.length < 8 ? d.slice(0,3)+'-'+d.slice(3) : d.length === 10 ? d.slice(0,3)+'-'+d.slice(3,6)+'-'+d.slice(6) : d.slice(0,3)+'-'+d.slice(3,7)+'-'+d.slice(7); });
+const TYPO = {'gmial.com':'gmail.com','gamil.com':'gmail.com','gmail.co':'gmail.com','gmail.con':'gmail.com','gmai.com':'gmail.com','gmail.cmo':'gmail.com','gnail.com':'gmail.com',
+  'naver.co':'naver.com','naver.con':'naver.com','navr.com':'naver.com','nave.com':'naver.com','naver.cm':'naver.com','daum.com':'daum.net','daum.ner':'daum.net',
+  'hanmail.com':'hanmail.net','hanmail.ner':'hanmail.net','hanmali.net':'hanmail.net','nate.con':'nate.com','nate.co':'nate.com','kakao.con':'kakao.com','hotmail.co':'hotmail.com','icloud.co':'icloud.com'};
+function check() {
+  const v = {name:f.name.value.trim(), rrn:f.rrn.value.trim(), addr:f.addr.value.trim().replace(/\s+/g,' '), phone:f.phone.value.trim(),
+    email:f.email.value.trim().toLowerCase(), payer:f.payer.value.trim(), kind:(f.querySelector('input[name=kind]:checked')||{}).value||'', agree:f.agree.checked};
+  const err = [], warn = [], bad = [];
+  if (v.name.length < 2) { err.push('성함을 적어 주세요.'); bad.push('name'); }
+  else if (/\d/.test(v.name)) { err.push('성함에 숫자가 들어 있습니다.'); bad.push('name'); }
+  const d = digits(v.rrn);
+  if (d.length !== 13) { err.push('주민등록번호 13자리를 모두 적어 주세요.'); bad.push('rrn'); }
+  else {
+    const g = +d[6], cent = {1:1900,2:1900,5:1900,6:1900,3:2000,4:2000,7:2000,8:2000,9:1800,0:1800}[g];
+    const y = cent + +d.slice(0,2), m = +d.slice(2,4), dd = +d.slice(4,6), dt = new Date(y, m-1, dd);
+    if (!(dt.getFullYear() === y && dt.getMonth() === m-1 && dt.getDate() === dd)) { err.push('주민등록번호 앞자리(생년월일)가 올바르지 않습니다.'); bad.push('rrn'); }
+    else if (dt > new Date()) { err.push('주민등록번호의 생년월일이 미래 날짜입니다.'); bad.push('rrn'); }
+    else if (g >= 1 && g <= 4 && y < 2020) {
+      const w = [2,3,4,5,6,7,8,9,2,3,4,5]; let sum = 0; for (let i = 0; i < 12; i++) sum += +d[i] * w[i];
+      if ((11 - sum % 11) % 10 !== +d[12]) warn.push('주민등록번호 숫자 하나가 잘못 입력되었을 수 있습니다. 한 번 더 확인해 주세요.');
+    }
+    if (g >= 5 && g <= 8) warn.push('외국인등록번호로 보입니다. 맞으시면 그대로 제출하셔도 됩니다.');
+  }
+  if (v.addr.length < 8) { err.push('주소를 동·호수까지 적어 주세요.'); bad.push('addr'); }
+  else if (!/\d/.test(v.addr)) warn.push('주소에 번지·동·호수 숫자가 없습니다. 상세 주소가 빠지지 않았는지 확인해 주세요.');
+  const p = digits(v.phone);
+  if (!/^01[016789]\d{7,8}$/.test(p)) { err.push('휴대폰 번호를 010-1234-5678 형식으로 적어 주세요.'); bad.push('phone'); }
+  if (!/^[^\s@]+@[^\s@]+\.[a-z]{2,}$/.test(v.email)) { err.push('이메일 주소 형식이 올바르지 않습니다.'); bad.push('email'); }
+  else { const dom = v.email.split('@')[1]; if (TYPO[dom]) warn.push(`이메일 주소가 @${dom} 입니다. @${TYPO[dom]} 을(를) 잘못 적으신 건 아닌지 확인해 주세요.`); }
+  if (!v.kind) err.push('후원 형태를 골라 주세요.');
+  if (!v.agree) err.push('개인정보 처리에 동의해 주셔야 신청할 수 있습니다.');
+  ['name','rrn','addr','phone','email'].forEach(k => f[k].classList.toggle('bad', bad.includes(k)));
+  return {v, err, warn};
+}
+let cur = null;
+f.addEventListener('submit', e => {
+  e.preventDefault();
+  const {v, err, warn} = check();
+  $('rc-err').textContent = err.join('\n');
+  if (err.length) { const b = f.querySelector('.bad'); if (b) b.focus(); return; }
+  cur = v;
+  const row = (k, val, cls='') => `<dt>${k}</dt><dd class="${cls}">${val ? esc(val) : '<span class="muted">(없음)</span>'}</dd>`;
+  $('rc-sum').innerHTML = row('성함', v.name, 'big') + row('주민등록번호', v.rrn, 'big') + row('주소', v.addr) + row('휴대폰 번호', v.phone)
+    + row('이메일', v.email, 'big') + row('입금자명', v.payer || '') + row('후원 형태', v.kind);
+  $('rc-warn').innerHTML = warn.map(w => `<li>${esc(w)}</li>`).join('');
+  ok.checked = false; send.disabled = true; $('rc-err2').textContent = '';
+  f.hidden = true; rv.hidden = false; $('rc').scrollIntoView({behavior:'smooth', block:'start'});
+});
+ok.addEventListener('change', () => { send.disabled = !ok.checked; });
+$('rc-back').addEventListener('click', () => { rv.hidden = true; f.hidden = false; $('rc').scrollIntoView({behavior:'smooth', block:'start'}); f.name.focus({preventScroll:true}); });
+send.addEventListener('click', async () => {
+  if (!cur || !ok.checked) return;
+  send.disabled = true; send.textContent = '보내는 중…'; $('rc-err2').textContent = '';
+  const body = new URLSearchParams();
+  body.append(ENTRY.name, cur.name); body.append(ENTRY.rrn, cur.rrn); body.append(ENTRY.addr, cur.addr); body.append(ENTRY.phone, cur.phone);
+  body.append(ENTRY.email, cur.email); body.append(ENTRY.payer, cur.payer); body.append(ENTRY.kind, cur.kind); body.append(ENTRY.agree, '동의합니다');
+  try {
+    await fetch(RC_URL, {method:'POST', mode:'no-cors', body});
+    $('rc-done-msg').innerHTML = `<b>${esc(cur.name)}</b>님의 신청서가 접수되었습니다. 매년 1월 중 <b>${esc(cur.email)}</b>(으)로 기부금영수증(PDF)을 보내 드립니다.`;
+    f.reset(); cur = null; rv.hidden = true; done.hidden = false; $('rc').scrollIntoView({behavior:'smooth', block:'start'});
+  } catch {
+    $('rc-err2').textContent = '전송이 안 됐습니다. 인터넷 연결을 확인하고 다시 눌러 주세요. 계속 안 되면 아래 구글 폼으로 신청해 주세요.';
+    send.disabled = false;
+  }
+  send.textContent = '제출하기';
 });
 }
 </script>
